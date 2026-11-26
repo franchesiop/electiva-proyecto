@@ -1,0 +1,9 @@
+{
+    "name": "electiva/proyecto-mvc",
+    "autoload": {
+        "psr-4": {
+            "Electiva\\": "app/"
+        }
+    },
+    "require": {}
+}
