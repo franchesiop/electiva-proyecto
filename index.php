@@ -1,10 +1,11 @@
 <?php
-require __DIR__ . '/vendor/autoload.php';
+// inicio franchesco
+$pagina = $_GET['pagina'] ?? 'productos';
+$archivo = 'controlador/' . basename($pagina) . '.php';
 
-use Electiva\config\settings\sysConfig;
-use Electiva\frontController;
-
-$globalConfig = new sysConfig();
-$globalConfig->existController();
-
-$frontController = new frontController();
+if (is_file($archivo)) {
+    require_once($archivo);
+} else {
+    require_once('controlador/productos.php');
+}
+// fin franchesco

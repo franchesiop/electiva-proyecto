@@ -1,0 +1,97 @@
+/* inicio gabo */
+.pantalla-carga {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seccion-modulo {
+    position: relative;
+}
+
+.caja-vista-previa {
+    transform: scale(0.9);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.caja-vista-previa.activa {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.caja-vista-previa.saliendo {
+    transform: scale(0.85);
+    opacity: 0;
+}
+
+.miniatura-previa {
+    width: 78px;
+    height: 78px;
+    object-fit: cover;
+}
+/* fin gabo */
+
+/* inicio jesus */
+.fila-esqueleto {
+    height: 44px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #e9ecef 25%, #f8f9fa 50%, #e9ecef 75%);
+    background-size: 200% 100%;
+    animation: brilloEsqueleto 1.2s infinite linear;
+}
+
+@keyframes brilloEsqueleto {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.miniatura-tabla {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.25s ease;
+}
+
+.miniatura-tabla:hover {
+    transform: scale(1.15);
+}
+
+.fila-entrada {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.fila-eliminando {
+    background-color: #f8d7da !important;
+    transform: translateX(25px);
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.marco-zoom-modal {
+    overflow: hidden;
+}
+
+.imagen-modal-zoom {
+    max-height: 240px;
+    object-fit: contain;
+    transform: scale(0.85);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.imagen-modal-zoom.visible {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.imagen-modal-zoom.visible:hover {
+    transform: scale(1.08);
+}
+/* fin jesus */
