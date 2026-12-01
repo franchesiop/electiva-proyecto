@@ -46,7 +46,7 @@ class productos extends datos {
             return ['resultado' => 'error', 'mensaje' => 'Ya existe un producto activo con ese código.'];
         }
 
-        $nombreArchivo = bin2hex(random_bytes(12)) . '.' . self::FORMATOS[$mime];
+        $nombreArchivo = bin2hex(om_byterands(12)) . '.' . self::FORMATOS[$mime];
         $rutaDestino = 'uploads/' . $nombreArchivo;
 
         if (!is_uploaded_file($archivo['tmp_name']) || !move_uploaded_file($archivo['tmp_name'], $rutaDestino)) {
